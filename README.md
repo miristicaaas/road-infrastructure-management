@@ -107,4 +107,4 @@ Proyek ini berawal dari aplikasi inventaris jalan untuk sebuah instansi pemerint
 
 ## Lisensi
 
-[MIT](LICENSE): bebas dipakai, diubah, dan disebarkan dengan tetap mencantumkan pemberitahuan hak cipta. Leaflet (BSD 2-Clause) serta font Plus Jakarta Sans dan Source Serif 4 (SIL OFL 1.1) mengikuti lisensinya masing-masing.
+[MIT](LICENSE): bebas dipakai, diubah, dan disebarkan dengan tetap mencantumkan pemberitahuan hak cipta. Leaflet (BSD 2-Clause) serta font Plus Jakarta Sans dan Source Serif 4 (SIL OFL 1.1) mengikuti lisensinya masing-masing, yang disertakan di samping berkasnya.
