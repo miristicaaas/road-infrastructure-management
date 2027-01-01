@@ -31,7 +31,7 @@ php artisan sijalan:create-admin superadmin "Nama Lengkap" --role="Super Admin"
 
 *(Di XAMPP bawaan tanpa kata sandi root, hapus opsi `-p`.)*
 
-> `schema.sql` sudah memuat migration `001`–`012`. Isinya hanya struktur tabel, tahun berjalan, dan identitas instansi contoh; tidak ada data jalan, jembatan, atau trotoar.
+> `schema.sql` sudah memuat migration `001`–`013`. Isinya hanya struktur tabel, tahun berjalan, dan identitas instansi contoh; tidak ada data jalan, jembatan, atau trotoar.
 >
 > Sesuaikan juga variabel `WILAYAH_*` di `.env` sebelum mengisi data.
 
@@ -75,7 +75,7 @@ php artisan optimize
 
 Aplikasi memakai PWA (`public/service-worker.js`). Setelah kode frontend diperbarui, tekan **`Ctrl + Shift + R`**, lalu **Keluar** dan **Masuk** kembali.
 
-## 3. Daftar migration SQL (`001` s.d. `012`)
+## 3. Daftar migration SQL (`001` s.d. `013`)
 
 | No | Berkas | Perubahan utama | Rollback (`database/sql/migrations/down/`) |
 |:--:|:--|:--|:--|
@@ -91,6 +91,7 @@ Aplikasi memakai PWA (`public/service-worker.js`). Setelah kode frontend diperba
 | 010 | `010_foto_pemeliharaan.sql` | Foto sebelum/sesudah pada pemeliharaan | `010_rollback.sql` |
 | 011 | `011_galeri_foto_kegiatan.sql` | Tabel `riwayat_foto` (jumlah foto kegiatan tidak dibatasi) & kolom `mode_foto`; foto lama disalin otomatis | `011_rollback.sql` |
 | 012 | `012_efek_kondisi_kegiatan.sql` | Kolom `efek_kondisi` pada `riwayat`: perubahan kondisi aset yang benar-benar dibuat tiap kegiatan. Data lama tidak diubah | `012_rollback.sql` |
+| 013 | `013_verifikasi_dua_langkah.sql` | Kolom `totp_*` pada `users` untuk verifikasi dua langkah & kolom `jenis` pada `login_attempts` | `013_rollback.sql` |
 
 ## 4. Pembatalan (rollback)
 
@@ -116,7 +117,7 @@ mysql -u root -p sijalan -e "DELETE FROM schema_migrations WHERE migration='010_
 
 ## 6. Aturan menambah migration baru
 
-1. Beri nama berurutan, misalnya `database/sql/migrations/013_deskripsi_singkat.sql`, dan pasangannya `database/sql/migrations/down/013_rollback.sql`.
+1. Beri nama berurutan, misalnya `database/sql/migrations/014_deskripsi_singkat.sql`, dan pasangannya `database/sql/migrations/down/014_rollback.sql`.
 2. Gunakan sintaks yang kompatibel dengan **MySQL 8.0.16+** dan **MariaDB 10.5+** (hindari `DROP COLUMN IF EXISTS`; pakai `CREATE TABLE IF NOT EXISTS`).
 3. Perbarui `database/sql/schema.sql`, tabel bagian 3 dokumen ini, dan `database/sql/hak_akses_aplikasi.sql` bila menambah tabel baru.
 4. Naikkan `CACHE_NAME` di `public/service-worker.js` setiap kali mengubah berkas JS/CSS.

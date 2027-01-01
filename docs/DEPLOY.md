@@ -14,7 +14,7 @@ cp .env.example .env          # lalu sesuaikan, lihat bagian Konfigurasi
 php artisan key:generate
 ```
 
-Siapkan database (instalasi baru atau pembaruan) sesuai [MIGRASI.md](./MIGRASI.md), ganti kata sandi contoh di `hak_akses_aplikasi.sql`, lalu terapkan hak akses database minimum (aman dijalankan ulang):
+Siapkan database (instalasi baru atau pembaruan) sesuai [MIGRASI.md](./MIGRASI.md), ganti setiap `GANTI_KATA_SANDI_...` di `hak_akses_aplikasi.sql` (berkas ini sengaja gagal selama belum diganti), lalu terapkan hak akses database minimum (aman dijalankan ulang):
 
 ```sh
 mysql -u root -p < database/sql/hak_akses_aplikasi.sql
@@ -27,7 +27,13 @@ php artisan config:cache
 php artisan route:cache
 ```
 
-Ulangi kedua perintah tersebut setiap kali `.env` atau kode diperbarui.
+Terakhir, periksa konfigurasinya. Perintah ini gagal bila masih ada yang berbahaya:
+
+```sh
+php artisan sijalan:periksa-keamanan
+```
+
+Ulangi `config:cache` dan `route:cache` setiap kali `.env` atau kode diperbarui.
 
 ## Konfigurasi `.env` produksi
 
@@ -43,7 +49,8 @@ Ulangi kedua perintah tersebut setiap kali `.env` atau kode diperbarui.
 | `TRUSTED_PROXIES` | IP/CIDR proxy, mis. `10.0.0.5` | Hanya bila berada di belakang reverse proxy. Lihat bawah. |
 | `RATE_LIMIT_PUBLIK_PER_MENIT` | `60` | Batas permintaan identitas & logo instansi (halaman login) per IP. |
 | `RATE_LIMIT_LOGIN_PER_MENIT` | `30` | Batas permintaan login per IP. |
-| `LOGIN_MAX_GAGAL_PER_USERNAME` | `5` | Akun dikunci 15 menit setelah 5 kali salah. |
+| `LOGIN_MAX_GAGAL_PER_USERNAME` | `5` | Satu IP ditolak masuk ke akun itu selama 15 menit setelah 5 kali salah. Berlaku juga untuk kode verifikasi dua langkah. |
+| `LOGIN_MAX_GAGAL_PER_AKUN` | `50` | Batas salah login ke satu akun dari semua IP dalam 15 menit. |
 | `LOGIN_MAX_GAGAL_PER_IP` | `20` | Dibuat lebih longgar karena satu kantor biasanya berbagi satu IP (NAT). |
 | `IMPORT_MAX_ROWS` | `2000` | Batas baris sekali impor Excel/CSV. |
 
@@ -75,7 +82,7 @@ Simpan `.env` di root proyek, di luar `public/`; jangan di-commit dan jangan saj
 
 Bila `.env` memakai driver `database` untuk sesi, cache, atau antrian, aktifkan juga bagian "Tabel pendukung Laravel" di akhir berkas tersebut.
 
-Ganti semua kata sandi contoh sebelum menjalankan berkas tersebut. Simpan juga salinan log (`storage/logs`) dan backup database di lokasi terpisah sesuai [BACKUP.md](./BACKUP.md).
+Jangan commit berkas tersebut setelah diisi kata sandi. Simpan juga salinan log (`storage/logs`) dan backup database di lokasi terpisah sesuai [BACKUP.md](./BACKUP.md).
 
 ## Hak akses aplikasi
 

@@ -7,6 +7,9 @@ Panduan ringkas operasional harian untuk **Admin** dan **Super Admin**.
 1. Buka alamat aplikasi di peramban dan masuk dengan **Username** dan **Kata Sandi** Anda.
 2. Jika kata sandi baru saja direset oleh Super Admin, sistem akan mengarahkan langsung ke menu **Akun Saya** untuk mengganti kata sandi (minimal **12 karakter**) sebelum dapat membuka menu lain.
 3. Ganti kata sandi berkala melalui **Akun Saya**.
+4. Aktifkan **Verifikasi Dua Langkah** di menu **Akun Saya**, terutama untuk Super Admin: masukkan kata sandi, pindai kode QR dengan aplikasi autentikator di ponsel, lalu ketik 6 angka yang muncul. Simpan kode pemulihan di tempat aman karena hanya ditampilkan sekali.
+
+> **Ponsel hilang:** masuk dengan salah satu kode pemulihan. Bila kodenya juga hilang, administrator server menjalankan `php artisan sijalan:matikan-2fa <username>`.
 
 > **Pemulihan Super Admin Lupa Password:** Jalankan dari server (terminal):
 > `php artisan sijalan:reset-password <username>`

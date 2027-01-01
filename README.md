@@ -1,37 +1,30 @@
 # Sistem Infrastruktur Jalan
 
-Aplikasi web untuk mengelola data **jalan, jembatan, dan trotoar**, lengkap dengan peta, kegiatan pemeliharaan, dokumen, dan laporan PDF. Dibangun dengan **Laravel 12** dan JavaScript (ES Modules) tanpa framework frontend.
+[![Uji](https://github.com/miristicaaas/road-infrastructure-management/actions/workflows/uji.yml/badge.svg)](https://github.com/miristicaaas/road-infrastructure-management/actions/workflows/uji.yml)
 
-Repositori ini **tidak berisi data jalan, jembatan, atau trotoar**. Nama instansi, kecamatan, dan kode wilayah bawaannya hanya contoh, sehingga bisa disesuaikan untuk kabupaten/kota mana pun.
+Template aplikasi web untuk mengelola data **jalan, jembatan, dan trotoar** di tingkat kabupaten/kota, lengkap dengan peta, kegiatan pemeliharaan, dokumen, dan laporan siap cetak. Dibangun dengan **Laravel 12** dan JavaScript tanpa framework frontend.
 
-![Halaman login](docs/gambar/login.png)
+![Dashboard](docs/gambar/dashboard.jpg)
 
-| Dashboard | Formulir ruas jalan |
+| Peta kondisi | Laporan siap cetak |
 |---|---|
-| ![Dashboard tanpa data](docs/gambar/dashboard.png) | ![Formulir ruas jalan](docs/gambar/formulir-ruas.png) |
+| ![Peta](docs/gambar/peta.jpg) | ![Laporan](docs/gambar/laporan.jpg) |
+| **Data ruas jalan** | **Kegiatan pemeliharaan** |
+| ![Ruas jalan](docs/gambar/ruas.jpg) | ![Kegiatan](docs/gambar/kegiatan.jpg) |
+
+<sub>Semua nama, angka, dan lokasi pada gambar adalah data demo fiktif. Peta © kontributor OpenStreetMap.</sub>
 
 ## Fitur
 
-- **Inventaris tahunan**: ruas jalan, jembatan, dan trotoar dicatat per tahun, dan tahun yang sudah selesai bisa dikunci.
-- **Dashboard**: ringkasan kondisi, sebaran per kecamatan, dan perbandingan antartahun.
-- **Peta**: lokasi ruas dan jembatan menurut kondisinya (Leaflet).
-- **Kegiatan**: riwayat pemeliharaan dengan foto sebelum/sesudah dan laporan siap cetak.
-- **Dokumen**: unggah, cari, dan buka PDF, gambar, Word, atau Excel di dalam aplikasi.
-- **Impor & ekspor Excel**: mengenali susunan kolom yang berbeda-beda, menampilkan pratinjau, dan melaporkan baris yang salah.
-- **Hak akses & log aktivitas**: peran Admin dan Super Admin, pembatasan percobaan login, dan jejak perubahan data.
+- **Inventaris tahunan**: ruas jalan, jembatan, dan trotoar dicatat per tahun, dan tahun yang selesai bisa dikunci.
+- **Dashboard dan peta**: ringkasan kondisi, sebaran per kecamatan, dan perbandingan antartahun.
+- **Kegiatan dan dokumen**: riwayat pemeliharaan, foto sebelum/sesudah, dan arsip yang bisa dibuka di aplikasi.
+- **Impor Excel pintar**: mengenali susunan kolom yang berbeda-beda, menampilkan pratinjau, dan melaporkan baris yang salah.
+- **Keamanan**: verifikasi dua langkah, peran Admin dan Super Admin, pembatasan login, dan log aktivitas.
 
-## Teknologi
+## Coba dalam beberapa menit
 
-| Bagian | Alat |
-|---|---|
-| Backend | PHP 8.2+, Laravel 12 |
-| Frontend | JavaScript ES Modules, CSS, Leaflet, PWA |
-| Database | MySQL 8.0.16+ atau MariaDB 10.5+ |
-| Pengujian | PHPUnit, Node.js test runner |
-
-## Instalasi
-
-Siapkan PHP 8.2+, Composer, serta MySQL/MariaDB (misalnya lewat XAMPP).
+Siapkan PHP 8.2+, Composer, dan MySQL 8.0.16+ atau MariaDB 10.5+ (misalnya lewat XAMPP).
 
 ```bash
 git clone https://github.com/miristicaaas/road-infrastructure-management.git
@@ -39,27 +32,25 @@ cd road-infrastructure-management
 composer install
 cp .env.example .env
 php artisan key:generate
-```
-
-Buat database `sijalan` beserta tabelnya:
-
-```bash
 mysql -u root -p < database/sql/schema.sql
 ```
 
-Isi `DB_USERNAME` dan `DB_PASSWORD` di `.env`, lalu sesuaikan wilayahnya seperti di bawah. Setelah itu:
+Isi `DB_USERNAME` dan `DB_PASSWORD` di `.env`, lalu:
 
 ```bash
 php artisan migrate --force
-php artisan sijalan:create-admin superadmin "Nama Lengkap" --role="Super Admin"
+php artisan sijalan:create-admin superadmin "Nama Anda"
+php artisan sijalan:demo
 php artisan serve
 ```
 
-Buka `http://127.0.0.1:8000` dan masuk dengan akun yang baru dibuat. Di Windows, jalankan perintah `mysql` lewat Command Prompt karena PowerShell tidak mendukung tanda `<`.
+Buka `http://127.0.0.1:8000`. Lewati `sijalan:demo` jika ingin mulai dengan data kosong. Di Windows, jalankan perintah `mysql` lewat Command Prompt karena PowerShell tidak mendukung tanda `<`.
 
-## Menyesuaikan untuk daerah Anda
+## Pakai untuk daerah Anda
 
-**1. Wilayah**, di `.env`. Lakukan sebelum mengisi data:
+Klik **Use this template** di halaman repositori untuk membuat salinan sendiri, lalu sesuaikan tiga hal berikut.
+
+**1. Wilayah**, di `.env`, sebelum mengisi data:
 
 | Variabel | Isi | Contoh |
 |---|---|---|
@@ -70,11 +61,17 @@ Buka `http://127.0.0.1:8000` dan masuk dengan akun yang baru dibuat. Di Windows,
 | `WILAYAH_ZOOM_PETA` | Zoom awal peta (1–18) | `12` |
 | `WILAYAH_BATAS` | Opsional: batas koordinat wilayah | `"-2.6,117.9,-2.4,118.1"` |
 
-Jika konfigurasi sudah di-cache, jalankan `php artisan config:clear` setelah mengubah `.env`.
+**2. Identitas**: nama instansi, logo, alamat, dan footer laporan lewat menu **Pengaturan Instansi**.
 
-**2. Identitas instansi**: nama, logo, alamat, dan footer laporan diubah lewat menu **Pengaturan Instansi**.
+**3. Data**: isi lewat formulir, atau unduh template di menu **Ekspor / Impor**, lengkapi di Excel, lalu impor. Jika sempat memakai data demo, buat ulang database dari `schema.sql` lebih dulu.
 
-**3. Data**: isi lewat formulir, atau unduh template di menu **Ekspor / Impor**, lengkapi di Excel, lalu impor.
+## Sebelum dibuka untuk umum
+
+```bash
+php artisan sijalan:periksa-keamanan
+```
+
+Perintah ini menunjukkan konfigurasi yang masih berbahaya dan cara memperbaikinya. Setelah itu, aktifkan verifikasi dua langkah di menu **Akun Saya**, lalu ikuti [panduan deployment](docs/DEPLOY.md). Perlindungan dan keterbatasannya dijelaskan di [SECURITY.md](SECURITY.md).
 
 ## Pengujian
 
@@ -83,29 +80,24 @@ php artisan test
 npm run test:js
 ```
 
-`npm run test:js` hanya memerlukan Node.js, tanpa `npm install`.
+Setiap perubahan juga diuji di GitHub Actions: instalasi baru di MySQL, pembaruan dari versi sebelumnya, login dengan verifikasi dua langkah, hak akses database terbatas, dan kerentanan paket.
 
 ## Struktur proyek
 
 ```text
 app/                 Controller, validasi, repositori, dan logika domain
 config/wilayah.php   Konfigurasi wilayah kerja
-database/sql/        Skema dan migration database
+database/sql/        Skema, migration, dan hak akses database
 docs/                Panduan pengguna, deployment, dan backup
-public/js/           Frontend
+public/js/           Frontend (ES Modules, tanpa proses build)
 resources/views/     Halaman utama dan laporan
-tests/               Pengujian backend dan frontend
+tests/               Pengujian backend, frontend, dan HTTP
 ```
 
 ## Dokumentasi
 
-- [Panduan pengguna](docs/PANDUAN_PENGGUNA.md)
-- [Deployment](docs/DEPLOY.md)
-- [Migrasi database](docs/MIGRASI.md)
-- [Backup dan pemulihan](docs/BACKUP.md)
-- [Pemeriksaan sistem](docs/STATUS_SISTEM.md)
-- [Uji impor Excel](docs/UJI_IMPOR.md)
+[Panduan pengguna](docs/PANDUAN_PENGGUNA.md) · [Deployment](docs/DEPLOY.md) · [Migrasi database](docs/MIGRASI.md) · [Backup](docs/BACKUP.md) · [Pemeriksaan sistem](docs/STATUS_SISTEM.md) · [Uji impor Excel](docs/UJI_IMPOR.md) · [Catatan perubahan](CHANGELOG.md) · [Berkontribusi](CONTRIBUTING.md)
 
-## Keamanan
+## Lisensi
 
-Jangan commit `.env`, hasil backup database, atau isi `storage/app/uploads`. Sebelum dipakai di server, ikuti [panduan deployment](docs/DEPLOY.md) untuk HTTPS dan akun database berhak terbatas.
+Lisensi proyek ini belum ditetapkan. Sampai berkas `LICENSE` tersedia, minta izin pemilik repositori sebelum memakai atau menyebarkannya.

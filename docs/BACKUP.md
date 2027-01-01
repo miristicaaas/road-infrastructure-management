@@ -6,6 +6,8 @@ Cadangkan database `sijalan` dan berkas di `storage/app/uploads` bersama-sama.
 
 > **Penting (versi Laravel):** seluruh dokumen, foto pemeliharaan, dan logo instansi disimpan di **`storage/app/uploads`** (lihat `config/sijalan.php`, kunci `upload_dir`).
 
+Simpan juga `APP_KEY` dari `.env` secara aman. Tanpa kunci yang sama, verifikasi dua langkah pada database hasil pemulihan tidak dapat dibaca dan harus dimatikan dengan `php artisan sijalan:matikan-2fa <username>`.
+
 Simpan salinan di lokasi terpisah dari server aplikasi, lindungi dengan enkripsi, dan jangan memasukkan kredensial database ke skrip yang dapat dibaca pengguna lain.
 
 ## Backup & Restore Cepat (XAMPP Windows / Lokal Tim)
