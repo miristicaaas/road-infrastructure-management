@@ -1,6 +1,7 @@
 # Sistem Infrastruktur Jalan
 
 [![Uji](https://github.com/miristicaaas/road-infrastructure-management/actions/workflows/uji.yml/badge.svg)](https://github.com/miristicaaas/road-infrastructure-management/actions/workflows/uji.yml)
+[![Lisensi: MIT](https://img.shields.io/badge/lisensi-MIT-15305a)](LICENSE)
 
 Template aplikasi web untuk mengelola data **jalan, jembatan, dan trotoar** di tingkat kabupaten/kota, lengkap dengan peta, kegiatan pemeliharaan, dokumen, dan laporan siap cetak. Dibangun dengan **Laravel 12** dan JavaScript tanpa framework frontend.
 
@@ -98,6 +99,12 @@ tests/               Pengujian backend, frontend, dan HTTP
 
 [Panduan pengguna](docs/PANDUAN_PENGGUNA.md) · [Deployment](docs/DEPLOY.md) · [Migrasi database](docs/MIGRASI.md) · [Backup](docs/BACKUP.md) · [Pemeriksaan sistem](docs/STATUS_SISTEM.md) · [Uji impor Excel](docs/UJI_IMPOR.md) · [Catatan perubahan](CHANGELOG.md) · [Berkontribusi](CONTRIBUTING.md)
 
+## Tentang proyek
+
+Dikembangkan oleh **Silvando** ([@miristicaaas](https://github.com/miristicaaas)), mulai dari perancangan database dan backend Laravel hingga antarmuka, peta, dan impor Excel.
+
+Proyek ini berawal dari aplikasi inventaris jalan untuk sebuah instansi pemerintah. Versi ini dipublikasikan dengan izin instansi tersebut, tanpa data maupun identitasnya, dan bukan aplikasi resmi instansi mana pun.
+
 ## Lisensi
 
-Lisensi proyek ini belum ditetapkan. Sampai berkas `LICENSE` tersedia, minta izin pemilik repositori sebelum memakai atau menyebarkannya.
+[MIT](LICENSE): bebas dipakai, diubah, dan disebarkan dengan tetap mencantumkan pemberitahuan hak cipta. Leaflet (BSD 2-Clause) serta font Plus Jakarta Sans dan Source Serif 4 (SIL OFL 1.1) mengikuti lisensinya masing-masing.

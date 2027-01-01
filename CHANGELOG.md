@@ -7,6 +7,7 @@
 - `sijalan:demo` untuk mengisi data contoh fiktif.
 - `sijalan:periksa-keamanan` dan `sijalan:matikan-2fa`.
 - Pengujian otomatis di GitHub Actions pada PHP 8.2 dan 8.4 dengan MySQL 8.
+- Lisensi MIT.
 
 ### Diubah
 - Salah login berulang dari satu IP tidak lagi mengunci pemilik akun di IP lain.
