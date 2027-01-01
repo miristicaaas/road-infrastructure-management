@@ -1,0 +1,510 @@
+@page {
+  size: A4 portrait;
+  margin: 14mm 14mm 16mm 14mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #e9edf3;
+  color: #162230;
+  font: 12px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.report-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  background: #16304c;
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(15, 29, 46, 0.22);
+}
+
+.report-toolbar-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.report-toolbar-title strong {
+  font-size: 13.5px;
+  letter-spacing: 0.2px;
+}
+
+.report-toolbar-title span {
+  font-size: 11.5px;
+  color: #cdd9e8;
+}
+
+.report-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font: 600 12.5px/1.2 inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rbtn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.rbtn.primary {
+  background: #e6a817;
+  border-color: #e6a817;
+  color: #122133;
+}
+
+.rbtn.primary:hover {
+  background: #f0b72b;
+}
+
+.report-sheet {
+  width: 100%;
+  max-width: 210mm;
+  margin: 18px auto 32px;
+  padding: 16mm 15mm 18mm;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 8px 28px rgba(15, 29, 46, 0.12);
+}
+
+/* Kop Surat Resmi: hitam-putih, garis ganda, teks tepat di tengah halaman */
+.kop {
+  display: grid;
+  grid-template-columns: 22mm minmax(0, 1fr) 22mm;
+  align-items: center;
+  gap: 3mm;
+  padding-bottom: 3mm;
+  border-bottom: 4px double #000;
+  color: #000;
+  font-family: "Times New Roman", Times, "Liberation Serif", serif;
+  text-align: center;
+}
+
+.kop-logo {
+  width: 22mm;
+  height: 22mm;
+  object-fit: contain;
+}
+
+.kop-instansi {
+  font-size: 14pt;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.kop-unit {
+  margin-top: 2px;
+  font-size: 13pt;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.kop-meta {
+  margin-top: 3px;
+  font-size: 9.5pt;
+}
+
+/* Judul Laporan */
+.doc-head {
+  text-align: center;
+  margin: 18px 0 14px;
+}
+
+.doc-head h1 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+  color: #000;
+}
+
+.doc-head .sub {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: #333;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.kpi-grid.tanpa-foto {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kpi-box {
+  border: 1px solid #777;
+  padding: 8px 10px;
+  background: #fff;
+}
+
+.kpi-box .lbl {
+  font-size: 10.5px;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.kpi-box .val {
+  margin-top: 3px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #000;
+}
+
+.kpi-box .hint {
+  margin-top: 2px;
+  font-size: 10px;
+  color: #333;
+}
+
+/* Section Headings */
+.sec-title {
+  margin: 16px 0 8px;
+  padding: 0 0 3px;
+  border-bottom: 1px solid #000;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  color: #000;
+}
+
+/* Data Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid #777;
+  padding: 5.5px 7px;
+  vertical-align: top;
+  text-align: left;
+}
+
+.data-table thead th {
+  background: #ececec;
+  color: #000;
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: 0.2px;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: #fff;
+}
+
+.data-table tfoot td {
+  background: #fff;
+  font-weight: 700;
+  color: #000;
+}
+
+.data-table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.data-table .ctr {
+  text-align: center;
+}
+
+.sub-cell {
+  font-size: 10px;
+  color: #333;
+  margin-top: 2px;
+}
+
+/* Info Grid (Detail) */
+.meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.meta-table th,
+.meta-table td {
+  border: 1px solid #777;
+  padding: 6px 9px;
+  vertical-align: top;
+}
+
+.meta-table th {
+  width: 21%;
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+  text-align: left;
+}
+
+.meta-table td {
+  width: 29%;
+  color: #000;
+}
+
+.uraian-box {
+  border: 1px solid #777;
+  padding: 9px 11px;
+  background: #fff;
+  min-height: 44px;
+  white-space: pre-line;
+  font-size: 11.5px;
+}
+
+/* Badges */
+.pill {
+  display: inline-block;
+  padding: 1.5px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pill {
+  border: 1px solid #000;
+  color: #000;
+}
+
+.photo-status {
+  display: inline-block;
+  padding: 1.5px 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.photo-status {
+  border: 1px solid #000;
+  color: #000;
+}
+
+/* Dokumentasi foto: jumlahnya bebas, jadi kartu boleh menyeberang halaman tetapi tiap baris foto tidak terpotong */
+.photo-record {
+  border: 1px solid #777;
+  padding: 10px 11px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+
+.photo-record-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 7px;
+  margin-bottom: 9px;
+  border-bottom: 1px solid #777;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.photo-record-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #000;
+}
+
+.photo-record-meta {
+  font-size: 10.5px;
+  color: #333;
+}
+
+.photo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.photo-pair + .photo-pair {
+  margin-top: 10px;
+}
+
+.photo-subhead {
+  margin: 12px 0 7px;
+  font-size: 11.5px;
+  color: #000;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.photo-card {
+  border: 1px solid #777;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.photo-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+  text-transform: uppercase;
+}
+
+.photo-card-bar {
+  border-bottom: 1px solid #777;
+  background: #ececec;
+  color: #000;
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  height: 62mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  overflow: hidden;
+}
+
+.photo-frame.detail-lg {
+  height: 76mm;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.photo-caption {
+  padding: 5px 9px;
+  font-size: 10.5px;
+  color: #333;
+  border-top: 1px solid #777;
+  background: #fff;
+}
+
+/* Blok Pengesahan */
+.sign-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.sign-box {
+  width: 245px;
+  text-align: center;
+  font-size: 11.5px;
+}
+
+.sign-place {
+  margin-bottom: 4px;
+}
+
+.sign-role {
+  font-weight: 700;
+  color: #000;
+}
+
+.sign-space {
+  height: 62px;
+}
+
+.sign-name {
+  font-weight: 700;
+  text-decoration: underline;
+  color: #000;
+}
+
+.sign-nip {
+  font-size: 10.5px;
+  color: #333;
+  margin-top: 2px;
+}
+
+/* Footer Laporan */
+.report-footer {
+  break-before: avoid;
+  page-break-before: avoid;
+  margin-top: 18px;
+  padding-top: 8px;
+  border-top: 1px solid #777;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 10px;
+  color: #333;
+}
+
+@media print {
+  html, body {
+    background: #fff;
+  }
+
+  .report-toolbar,
+  .no-print {
+    display: none !important;
+  }
+
+  .report-sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  .sec-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  tr, .photo-pair, .sign-wrap {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
