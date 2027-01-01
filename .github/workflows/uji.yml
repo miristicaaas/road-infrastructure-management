@@ -36,7 +36,7 @@ jobs:
           php-version: ${{ matrix.php }}
           extensions: pdo_mysql, pdo_sqlite, mbstring, bcmath, gd, zip
           coverage: none
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Pasang dependensi
