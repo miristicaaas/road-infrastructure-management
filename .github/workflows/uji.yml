@@ -1,0 +1,85 @@
+name: Uji
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.4']
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: kata-sandi-ci
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -uroot -pkata-sandi-ci"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_USERNAME: root
+      DB_PASSWORD: kata-sandi-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_mysql, pdo_sqlite, mbstring, bcmath, gd, zip
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pasang dependensi
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Siapkan .env
+        run: cp .env.example .env && php artisan key:generate
+      - name: Tes PHP
+        run: php artisan test
+      - name: Tes JavaScript
+        run: npm run test:js
+      - name: Instalasi baru di MySQL
+        run: |
+          mysql -h127.0.0.1 -uroot -p"$DB_PASSWORD" < database/sql/schema.sql
+          php artisan migrate --force
+      - name: Pembaruan dari versi sebelumnya
+        run: |
+          mysql -h127.0.0.1 -uroot -p"$DB_PASSWORD" sijalan < database/sql/migrations/down/013_rollback.sql
+          mysql -h127.0.0.1 -uroot -p"$DB_PASSWORD" sijalan -e "DELETE FROM schema_migrations WHERE migration LIKE '013%'"
+          php artisan sijalan:migrate-sql --force
+          php artisan sijalan:migrate-sql --status
+      - name: Akun awal dan data demo
+        run: |
+          php artisan sijalan:create-admin superadmin "Super Admin" --password="Uji-Otomatis-2027"
+          php artisan sijalan:demo
+          ! php artisan sijalan:demo
+      - name: Hak akses database minimum
+        run: |
+          # Berkas contoh harus gagal selama kata sandinya belum diganti.
+          ! mysql -h127.0.0.1 -uroot -p"$DB_PASSWORD" < database/sql/hak_akses_aplikasi.sql
+          sed -E "s/GANTI_KATA_SANDI_(APLIKASI|MIGRASI|BACKUP);/'Sandi-Khusus-CI-2027';/; s/'(127.0.0.1)'/'%'/g" database/sql/hak_akses_aplikasi.sql > /tmp/hak.sql
+          mysql -h127.0.0.1 -uroot -p"$DB_PASSWORD" < /tmp/hak.sql
+      - name: Login, 2FA, dan data lewat HTTP
+        env:
+          DB_USERNAME: si_jalan_app
+          DB_PASSWORD: Sandi-Khusus-CI-2027
+          TRUSTED_PROXIES: 127.0.0.1
+        run: bash tests/asap.sh
+      - name: Pemeriksa keamanan
+        env:
+          DB_USERNAME: si_jalan_app
+          DB_PASSWORD: Sandi-Khusus-CI-2027
+          APP_ENV: production
+          APP_URL: https://contoh.test
+        run: php artisan sijalan:periksa-keamanan
+      - name: Kerentanan paket
+        run: composer audit --no-dev
