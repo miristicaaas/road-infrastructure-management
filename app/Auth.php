@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App;
 
 use App\Repository\AuthRepository;
+use App\Repository\DuaLangkahRepository;
 use App\Repository\LoginAttemptRepository;
 use Illuminate\Support\Facades\Session;
 
@@ -90,7 +91,7 @@ final class Auth
         ];
     }
 
-    public static function attempt(string $username, string $password): ?array
+    public static function attempt(string $username, string $password, string $kode = ''): ?array
     {
         $attempts = new LoginAttemptRepository;
         $attempts->deleteOlderThan24Hours();
@@ -133,7 +134,12 @@ final class Auth
             return null;
         }
 
-        $attempts->clearForUsername($username);
+        $duaLangkah = new DuaLangkahRepository;
+        if ($duaLangkah->aktif((int) $row['id'])) {
+            self::verifikasiDuaLangkah($duaLangkah, $attempts, $row, $username, $ip, $kode);
+        }
+
+        $attempts->clearAfterSuccess($username, $ip);
         $repo->touchLastLogin((int) $row['id']);
 
         Session::migrate(true);
@@ -161,6 +167,41 @@ final class Auth
         );
 
         return $sessionUser;
+    }
+
+    private static function verifikasiDuaLangkah(
+        DuaLangkahRepository $repo,
+        LoginAttemptRepository $attempts,
+        array $row,
+        string $username,
+        string $ip,
+        string $kode,
+    ): void {
+        if (trim($kode) === '') {
+            throw new HttpException(401, 'Masukkan kode dari aplikasi autentikator.', ['perlu_kode' => true]);
+        }
+        $dibatasi = $attempts->isCodeRateLimited($username);
+        if (! $dibatasi && $repo->verifikasi((int) $row['id'], $kode)) {
+            return;
+        }
+        if (! $dibatasi) {
+            $attempts->recordFailure($username, $ip, '2fa');
+        }
+        AuditLog::recordWithoutSession(
+            $username,
+            (string) $row['role'],
+            'login',
+            'auth',
+            $username,
+            $dibatasi ? 'ditolak' : 'gagal',
+            null,
+            ['alasan' => $dibatasi ? 'batas_percobaan_2fa' : 'kode_2fa_salah'],
+            (int) $row['id'],
+        );
+        if ($dibatasi) {
+            throw new HttpException(429, 'Terlalu banyak kode salah. Coba lagi beberapa menit lagi.');
+        }
+        throw new HttpException(401, 'Kode verifikasi salah atau sudah dipakai.', ['perlu_kode' => true]);
     }
 
     /** Memperbarui penanda sesi milik pengguna sendiri tepat setelah ganti kata sandi. */

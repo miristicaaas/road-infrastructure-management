@@ -178,7 +178,7 @@ final class MigrateSqlCommand extends Command
         };
     }
 
-    /** Melewati DDL 005/009/011/012 yang sempat diterapkan sebagian pada percobaan sebelumnya. */
+    /** Melewati DDL 005/009/011/012/013 yang sempat diterapkan sebagian pada percobaan sebelumnya. */
     private function shouldSkipPartiallyApplied(PDO $pdo, string $name, string $stmt): bool
     {
         if ($name === '005_roles_dan_akun.sql') {
@@ -199,6 +199,11 @@ final class MigrateSqlCommand extends Command
         }
         if ($name === '011_galeri_foto_kegiatan.sql' && preg_match('/^ALTER\s+TABLE\s+`?riwayat`?\b/i', $stmt) === 1) {
             return $this->columnExists($pdo, 'riwayat', 'mode_foto');
+        }
+        if ($name === '013_verifikasi_dua_langkah.sql') {
+            return preg_match('/^ALTER\s+TABLE\s+`?users`?\b/i', $stmt) === 1
+                ? $this->columnExists($pdo, 'users', 'totp_rahasia')
+                : $this->columnExists($pdo, 'login_attempts', 'jenis');
         }
         if ($name === '012_efek_kondisi_kegiatan.sql') {
             return $this->columnExists($pdo, 'riwayat', 'efek_kondisi');

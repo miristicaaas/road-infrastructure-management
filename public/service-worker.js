@@ -1,4 +1,4 @@
-const CACHE_NAME = 'si-jalan-laravel-v30';
+const CACHE_NAME = 'si-jalan-laravel-v31';
 const APP_SHELL = [
   './',
   'manifest.webmanifest',
@@ -24,6 +24,7 @@ const APP_SHELL = [
   'js/core/router.js',
   'js/core/session.js',
   'js/core/settings.js',
+  'js/core/qr.js',
   'js/core/ui.js',
   'js/core/wilayah.js',
   'js/core/year.js',
@@ -35,6 +36,7 @@ const APP_SHELL = [
   'js/core/xlsx/table.js',
   'js/features/akun/akun.api.js',
   'js/features/akun/akun.view.js',
+  'js/features/akun/duaLangkah.js',
   'js/features/audit/audit.api.js',
   'js/features/audit/audit.view.js',
   'js/features/auth/auth.view.js',

@@ -24,10 +24,15 @@ export async function loginView() {
   $('#login').addEventListener('submit', async (event) => {
     event.preventDefault();
     try {
-      const user = await login($('#lu').value.trim(), $('#lp').value);
+      const user = await login($('#lu').value.trim(), $('#lp').value, $('#lk').value.trim());
       location.hash = user?.must_change_password ? 'akun' : 'dashboard';
     } catch (error) {
       $('#le').textContent = error.message;
+      if (error.details?.perlu_kode) {
+        $('#lk-box').hidden = false;
+        $('#lk').value = '';
+        $('#lk').focus();
+      }
     }
   });
 }

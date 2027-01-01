@@ -24,7 +24,11 @@ final class AuthController extends Controller
     public function login(): array
     {
         $in = Http::body();
-        $user = Auth::attempt(trim((string) ($in['username'] ?? '')), (string) ($in['password'] ?? ''));
+        $user = Auth::attempt(
+            trim((string) ($in['username'] ?? '')),
+            (string) ($in['password'] ?? ''),
+            (string) ($in['kode'] ?? ''),
+        );
         if (! $user) {
             throw new HttpException(401, 'Username atau kata sandi salah.');
         }

@@ -21,16 +21,18 @@
 -- Tiap akun dibuat untuk 'localhost' dan '127.0.0.1' karena server yang memakai
 -- skip-name-resolve menganggap keduanya berbeda.
 --
--- GANTI seluruh kata sandi contoh (GANTI_...) di bawah sebelum dijalankan, dan
+-- GANTI setiap GANTI_KATA_SANDI_... di bawah dengan kata sandi kuat di dalam tanda kutip
+-- (mis. IDENTIFIED BY 'kata-sandi-anda'). Selama belum diganti, berkas ini sengaja gagal
+-- dijalankan. Jangan commit berkas yang sudah berisi kata sandi, dan
 -- sesuaikan host bila aplikasi dan database berada di server berbeda.
 -- =============================================================================
 
-CREATE USER IF NOT EXISTS 'si_jalan_app'@'localhost' IDENTIFIED BY 'GANTI_kata_sandi_aplikasi';
-CREATE USER IF NOT EXISTS 'si_jalan_app'@'127.0.0.1' IDENTIFIED BY 'GANTI_kata_sandi_aplikasi';
-CREATE USER IF NOT EXISTS 'si_jalan_migrasi'@'localhost' IDENTIFIED BY 'GANTI_kata_sandi_migrasi';
-CREATE USER IF NOT EXISTS 'si_jalan_migrasi'@'127.0.0.1' IDENTIFIED BY 'GANTI_kata_sandi_migrasi';
-CREATE USER IF NOT EXISTS 'si_jalan_backup'@'localhost' IDENTIFIED BY 'GANTI_kata_sandi_backup';
-CREATE USER IF NOT EXISTS 'si_jalan_backup'@'127.0.0.1' IDENTIFIED BY 'GANTI_kata_sandi_backup';
+CREATE USER IF NOT EXISTS 'si_jalan_app'@'localhost' IDENTIFIED BY GANTI_KATA_SANDI_APLIKASI;
+CREATE USER IF NOT EXISTS 'si_jalan_app'@'127.0.0.1' IDENTIFIED BY GANTI_KATA_SANDI_APLIKASI;
+CREATE USER IF NOT EXISTS 'si_jalan_migrasi'@'localhost' IDENTIFIED BY GANTI_KATA_SANDI_MIGRASI;
+CREATE USER IF NOT EXISTS 'si_jalan_migrasi'@'127.0.0.1' IDENTIFIED BY GANTI_KATA_SANDI_MIGRASI;
+CREATE USER IF NOT EXISTS 'si_jalan_backup'@'localhost' IDENTIFIED BY GANTI_KATA_SANDI_BACKUP;
+CREATE USER IF NOT EXISTS 'si_jalan_backup'@'127.0.0.1' IDENTIFIED BY GANTI_KATA_SANDI_BACKUP;
 
 -- Bersihkan hak lama (mis. CREATE/ALTER/DROP atau GRANT ALL dari instalasi awal).
 REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'si_jalan_app'@'localhost';

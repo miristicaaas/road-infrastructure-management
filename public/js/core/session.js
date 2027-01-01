@@ -39,8 +39,8 @@ export async function restoreSession() {
   return user;
 }
 
-export async function login(username, password) {
-  const res = await request('POST', '/auth/login', { username, password });
+export async function login(username, password, kode = '') {
+  const res = await request('POST', '/auth/login', { username, password, kode });
   user = res.user;
   if (res.config) appConfig = { ...appConfig, ...res.config };
   return user;

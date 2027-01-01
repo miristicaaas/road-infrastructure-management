@@ -6878,3 +6878,43 @@ dialog.ui-dialog.ui-dialog-berkas {
   background: none;
   color: #000;
 }
+
+/* Verifikasi dua langkah (menu Akun Saya) */
+.dl-field {
+  max-width: 320px;
+  margin-bottom: 12px;
+}
+.dl-steps {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  line-height: 1.7;
+}
+.dl-qr {
+  width: 200px;
+  max-width: 100%;
+  margin-bottom: 12px;
+  border: 1px solid rgba(21, 48, 90, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.dl-qr svg {
+  display: block;
+  width: 100%;
+}
+.dl-key {
+  overflow-wrap: anywhere;
+}
+.dl-codes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 12px 0 16px;
+  padding: 0;
+  list-style: none;
+  font-family: ui-monospace, Consolas, monospace;
+}
+.dl-codes li {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgba(21, 48, 90, 0.06);
+}

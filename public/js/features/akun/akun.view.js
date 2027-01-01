@@ -6,6 +6,7 @@ import { currentUser, mustChangePassword, setCurrentUser } from '../../core/sess
 import { formatApiError, formatDateTimeId, kv, notify } from '../../core/ui.js';
 import { openAuditDetail } from '../audit/audit.view.js';
 import { changeOwnPassword, listOwnActivity } from './akun.api.js';
+import { muatDuaLangkah } from './duaLangkah.js';
 
 const activityState = { aksi: '', hasil: '', page: 1, per_page: 15 };
 
@@ -70,6 +71,10 @@ export async function akunView() {
         </div>
       </div>
       ${!forced ? `
+        <div class="card">
+          <h3>Verifikasi Dua Langkah</h3>
+          <div id="dua-langkah"><p class="mut">Memuat status...</p></div>
+        </div>
         <div class="card">
           <div class="top" style="margin:0 0 12px">
             <h3 style="border:0;margin:0;padding:0">Aktivitas Saya</h3>
@@ -145,6 +150,7 @@ export async function akunView() {
   });
 
   if (forced) return;
+  muatDuaLangkah($('#dua-langkah'));
 
   const loadOwn = async () => {
     const box = $('#my-activity');

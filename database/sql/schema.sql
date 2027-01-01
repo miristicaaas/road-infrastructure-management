@@ -5,7 +5,7 @@ CREATE DATABASE IF NOT EXISTS sijalan CHARACTER SET utf8mb4 COLLATE utf8mb4_unic
 USE sijalan;
 
 -- =============================================================================
--- Skema lengkap SI-JALAN (mencakup migration 001 s.d. 012)
+-- Skema lengkap SI-JALAN (mencakup migration 001 s.d. 013)
 -- =============================================================================
 -- Instalasi baru (lihat docs/MIGRASI.md):
 --   1. mysql -u root -p < database/sql/schema.sql
@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS schema_migrations (
   applied_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Migration 001 s.d. 012 sudah terintegrasi penuh di skema ini.
+-- Migration 001 s.d. 013 sudah terintegrasi penuh di skema ini.
 INSERT IGNORE INTO schema_migrations (migration) VALUES
   ('001_login_attempts.sql'),
   ('002_audit_log.sql'),
@@ -33,7 +33,8 @@ INSERT IGNORE INTO schema_migrations (migration) VALUES
   ('009_kunci_tahun_dan_kondisi_trotoar.sql'),
   ('010_foto_pemeliharaan.sql'),
   ('011_galeri_foto_kegiatan.sql'),
-  ('012_efek_kondisi_kegiatan.sql');
+  ('012_efek_kondisi_kegiatan.sql'),
+  ('013_verifikasi_dua_langkah.sql');
 
 CREATE TABLE users (
   id                   INT UNSIGNED  AUTO_INCREMENT PRIMARY KEY,
@@ -51,6 +52,10 @@ CREATE TABLE users (
                          COMMENT 'ID pengguna pembuat akun, NULL bila dibuat lewat CLI',
   created_at           TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at           DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  totp_rahasia         TEXT            NULL DEFAULT NULL COMMENT 'Kunci TOTP terenkripsi dengan APP_KEY',
+  totp_aktif_pada      DATETIME        NULL DEFAULT NULL COMMENT 'NULL berarti 2FA belum aktif',
+  totp_langkah         BIGINT UNSIGNED NULL DEFAULT NULL COMMENT 'Langkah waktu terakhir yang dipakai, mencegah kode dipakai ulang',
+  totp_pemulihan       TEXT            NULL DEFAULT NULL COMMENT 'JSON berisi hash kode pemulihan',
   INDEX idx_users_role       (role),
   INDEX idx_users_updated_at (updated_at),
   CONSTRAINT fk_users_created_by FOREIGN KEY (created_by) REFERENCES users (id) ON DELETE SET NULL
@@ -61,6 +66,7 @@ CREATE TABLE login_attempts (
   username     VARCHAR(100) NOT NULL,
   ip           VARCHAR(45)  NOT NULL,
   attempted_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  jenis        VARCHAR(10)  NOT NULL DEFAULT 'sandi' COMMENT 'sandi atau 2fa',
   INDEX idx_login_attempts_username_attempted_at (username, attempted_at),
   INDEX idx_login_attempts_ip_attempted_at       (ip,       attempted_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

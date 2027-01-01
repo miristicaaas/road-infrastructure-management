@@ -7,6 +7,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataTransferController;
 use App\Http\Controllers\DokumenController;
+use App\Http\Controllers\DuaLangkahController;
 use App\Http\Controllers\JembatanController;
 use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\RiwayatController;
@@ -26,7 +27,11 @@ Route::prefix('auth')->group(function (): void {
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me'])->middleware('akses:login,ganti-password');
-    Route::post('/ganti-password', [AuthController::class, 'changePassword'])->middleware('akses:login,ganti-password');
+    Route::post('/ganti-password', [AuthController::class, 'changePassword'])->middleware(['akses:login,ganti-password', 'throttle:login']);
+    Route::get('/2fa', [DuaLangkahController::class, 'show'])->middleware('akses');
+    Route::post('/2fa/siapkan', [DuaLangkahController::class, 'siapkan'])->middleware(['akses', 'throttle:login']);
+    Route::post('/2fa/aktifkan', [DuaLangkahController::class, 'aktifkan'])->middleware(['akses', 'throttle:login']);
+    Route::post('/2fa/matikan', [DuaLangkahController::class, 'matikan'])->middleware(['akses', 'throttle:login']);
 });
 
 // Tahun inventaris; kunci tahun & hapus data tahun khusus Super Admin

@@ -27,11 +27,13 @@ return [
 
     /*
      * Batas login gagal dalam 15 menit (LoginAttemptRepository).
+     * per_username: dari satu IP untuk satu akun. per_akun: dari semua IP untuk satu akun.
      * Batas per IP dibuat lebih longgar dari batas per username karena satu kantor
      * biasanya keluar ke internet melalui satu IP (NAT) yang sama.
      */
     'login_lock' => [
         'per_username' => max(1, (int) env('LOGIN_MAX_GAGAL_PER_USERNAME', 5)),
+        'per_akun' => max(1, (int) env('LOGIN_MAX_GAGAL_PER_AKUN', 50)),
         'per_ip' => max(1, (int) env('LOGIN_MAX_GAGAL_PER_IP', 20)),
     ],
 ];
